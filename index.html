@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ondas Eletromagnéticas: A Linguagem da Luz e da Energia</title>
+    <link rel="stylesheet" href="./estilo/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Ondas Eletromagnéticas: A Linguagem da Luz e da Energia</h1>
+        <p>Explore o espectro invisível que governa a comunicação e a energia no universo.</p>
+    </header>
+
+
+    <hr>
+
+    <main>
+
+        <section id="introducao" class="secao-padrao">
+            <h2>Introdução ao Fenômeno Ondulatório</h2>
+            
+            <p>A Onda Eletromagnética (OEM) é a propagação de energia resultante da oscilação acoplada de campos elétricos e campos magnéticos, os quais são perpendiculares entre si e à direção de propagação. Diferentemente de outras ondas, as OEMs não requerem um meio material, podendo viajar no vácuo à velocidade da luz (c &asymp; 3 &times; 10<sup>8</sup> m/s).</p>
+
+            <blockquote>
+                <p>A relação fundamental que rege estas ondas é c = &lambda;f, onde c é a velocidade da luz, &lambda; (lambda) é o comprimento de onda e f é a frequência.</p>
+            </blockquote>
+        </section>
+
+        <hr>
+
+        <section id="espectro" class="secao-padrao">
+            <h2>O Espectro Eletromagnético</h2>
+            <p>O espectro é um contínuo de todas as OEMs, classificadas de acordo com suas frequências e comprimentos de onda, variando das ondas de rádio de baixa energia aos raios gamma de alta energia. Para um melhor entendimento, veja abaixo uma ilustração do espectro:</p>
+            <div class="espectro-imagem">
+                <img src="./image/yu1w_rple_201208.jpg" alt="Diagrama do Espectro Eletromagnético" class="imagem-espectro">
+            </div>
+            <p class="legenda">Representação visual do espectro eletromagnético, destacando suas diferentes faixas e aplicações.</p>
+        </section>
+
+        <hr>
+
+        <div class="cartoes-container">
+    
+            <div class="cartao radio" onclick="toggleDetails('radio')">
+                <img src="./image/img6.png" alt="Ícone Ondas de Rádio" class="wave-icon">
+                <h3>Ondas de Rádio</h3>
+                <p class="mini-descricao">A base da comunicação sem fio de longa distância.</p>
+                <p class="clique-info">Clique para detalhes...</p>
+                <div id="details-radio" class="detalhes">
+                    <h4>Especificações:</h4>
+                    <ul>
+                        <li><strong>Comprimento de Onda (&lambda;):</strong> Maior do espectro (de km a mm).</li>
+                        <li><strong>Frequência (f):</strong> Menor do espectro.</li>
+                        <li><strong>Usos:</strong> Comunicação (AM/FM, TV), astronomia.</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="cartao microondas" onclick="toggleDetails('microondas')">
+                <img src="./image/img7.png" alt="Ícone Micro-ondas" class="wave-icon">
+                <h3>Micro-ondas</h3>
+                <p class="mini-descricao">Usadas em fornos e na transmissão de dados (Wi-Fi).</p>
+                <p class="clique-info">Clique para detalhes...</p>
+                <div id="details-microondas" class="detalhes">
+                    <h4>Especificações:</h4>
+                    <ul>
+                        <li><strong>Comprimento de Onda (&lambda;):</strong> Centímetros.</li>
+                        <li><strong>Usos:</strong> Aquecimento de alimentos, Wi-Fi, GPS, radar.</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="cartao infravermelho" onclick="toggleDetails('infravermelho')">
+                <img src="./image/img8.png" alt="Ícone Infravermelho" class="wave-icon">
+                <h3>Infravermelho</h3>
+                <p class="mini-descricao">Principalmente associada ao calor e visão térmica.</p>
+                <p class="clique-info">Clique para detalhes...</p>
+                <div id="details-infravermelho" class="detalhes">
+                    <h4>Especificações:</h4>
+                    <ul>
+                        <li><strong>Associação:</strong> Principalmente associado ao calor.</li>
+                        <li><strong>Usos:</strong> Controles remotos, câmeras de visão noturna e térmica.</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="cartao visivel" onclick="toggleDetails('visivel')">
+                <img src="./image/img9.png" alt="Ícone Luz Visível" class="wave-icon">
+                <h3>Luz Visível</h3>
+                <p class="mini-descricao">A única parte do espectro que conseguimos enxergar.</p>
+                <p class="clique-info">Clique para detalhes...</p>
+                <div id="details-visivel" class="detalhes">
+                    <h4>Especificações:</h4>
+                    <ul>
+                        <li><strong>Faixa Detectável:</strong> A única porção detectável pelo olho humano.</li>
+                        <li><strong>Cores:</strong> Estende-se do vermelho (menor f) ao violeta (maior f).</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="cartao uv" onclick="toggleDetails('uv')">
+                <img src="./image/img10.png" alt="Ícone Ultravioleta" class="wave-icon">
+                <h3>Ultravioleta (UV)</h3>
+                <p class="mini-descricao">Maior energia que a luz visível e causa bronzeamento.</p>
+                <p class="clique-info">Clique para detalhes...</p>
+                <div id="details-uv" class="detalhes">
+                    <h4>Especificações:</h4>
+                    <ul>
+                        <li><strong>Energia:</strong> Maior que a luz visível.</li>
+                        <li><strong>Usos:</strong> Esterilização, ativação de fluorescência, causa bronzeamento.</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="cartao raiosx" onclick="toggleDetails('raiosx')">
+                <img src="./image/img11.png" alt="Ícone Raios X" class="wave-icon">
+                <h3>Raios X</h3>
+                <p class="mini-descricao">Alta energia, usada para penetrar e criar imagens médicas.</p>
+                <p class="clique-info">Clique para detalhes...</p>
+                <div id="details-raiosx" class="detalhes">
+                    <h4>Especificações:</h4>
+                    <ul>
+                        <li><strong>Energia:</strong> Alta, capaz de penetrar tecidos.</li>
+                        <li><strong>Usos: Imagens médicas (radiografias, TC), segurança de aeroportos.</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="cartao gamma" onclick="toggleDetails('gamma')">
+                <img src="./image/img12.png" alt="Ícone Raios Gamma" class="wave-icon">
+                <h3>Raios Gamma (&gamma;)</h3>
+                <p class="mini-descricao">As ondas mais energéticas do universo; radiação ionizante.</p>
+                <p class="clique-info">Clique para detalhes...</p>
+                <div id="details-gamma" class="detalhes">
+                    <h4>Especificações:</h4>
+                    <ul>
+                        <li><strong>Frequência e Energia:</strong> As mais altas do espectro (radiação ionizante).</li>
+                        <li><strong>Origem:</strong> Núcleos atômicos.</li>
+                        <li><strong>Usos:</strong> Radioterapia (tratamento de câncer), estudo astrofísico.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <hr>
+
+        <section id="escala-decibel" class="secao-padrao">
+            <h2>A Escala Decibel: Medindo a Intensidade do Som 🔊</h2>
+            <p>Embora as ondas eletromagnéticas não sejam sonoras, a compreensão da intensidade do som, medida em decibéis (dB), é fundamental em muitos campos da física e engenharia. Veja como diferentes sons se posicionam nesta escala:</p>
+            <div class="espectro-imagem">
+                <img src="./image/img3.jpg" alt="Diagrama da Escala Decibel" class="imagem-espectro">
+            </div>
+            <p class="legenda">A escala decibel é logarítmica, o que significa que um pequeno aumento em dB representa um grande aumento na intensidade do som.</p>
+        </section>
+
+        <hr>
+
+        <section id="aplicacoes-medicas" class="secao-padrao">
+            <h2>Aplicações na Medicina: RM vs. TC ⚕️</h2>
+        
+            <div class="comparacao-medica">
+                <div class="tecnica rm">
+                    <h3>Ressonância Magnética (RM)</h3>
+                    <p>Utiliza <strong>campos magnéticos potentes</strong> e <strong>ondas de rádio</strong> (OEM de baixa energia e não-ionizante) para criar imagens detalhadas de tecidos moles (cérebro, ligamentos). Não expõe o paciente à radiação ionizante.</p>
+                </div>
+                <div class="tecnica tc">
+                    <h3>Tomografia Computadorizada (TC)</h3>
+                    <p>Utiliza <strong>Raios X</strong> (OEM de alta energia e ionizante) em múltiplas angulações. É ideal para visualização de estruturas densas como <strong>ossos</strong>, pulmões e para diagnósticos rápidos de emergência.</p>
+                </div>
+            </div>
+        </section>
+        
+        <hr>
+        
+
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Site Informativo de Física - Ondas Eletromagnéticas</p>
+    </footer>
+
+    <script>
+    
+    function toggleDetails(waveId) {
+        const detailsElement = document.getElementById(`details-${waveId}`);
+        const infoElement = detailsElement.previousElementSibling;
+
+        // 1. Alterna a classe 'ativo' no elemento de detalhes clicado
+        const isActive = detailsElement.classList.toggle('ativo');
+
+        // 2. Ajusta o texto do link 'Clique para detalhes...'
+        if (isActive) {
+            infoElement.textContent = "↑ Esconder Detalhes ↑"; 
+            infoElement.style.fontWeight = 'bold'; 
+            infoElement.style.color = '#007bff'; 
+        } else {
+            infoElement.textContent = "Clique para detalhes...";
+            infoElement.style.fontWeight = 'normal';
+            infoElement.style.color = '#777';
+        }
+    }
+    </script>
+</body>
+</html>

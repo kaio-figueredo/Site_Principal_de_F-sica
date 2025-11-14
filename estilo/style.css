@@ -1,0 +1,368 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;700&display=swap');
+
+/* Estilos Gerais e Reset */
+body {
+    font-family: 'Roboto', sans-serif; 
+    line-height: 1.7; 
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #f5f8fb 0%, #eef2f7 100%); 
+    color: #333;
+    min-height: 100vh; 
+}
+
+/* ---------------------------------------------------- */
+/* HEADER (Topo Azul com Efeito Onda) */
+/* ---------------------------------------------------- */
+@keyframes wave-motion {
+    0% { transform: scale(1, 1) translate(0, 0); }
+    50% { transform: scale(1.05, 1.1) translate(0, -10px); }
+    100% { transform: scale(1, 1) translate(0, 0); }
+}
+
+header {
+    background: linear-gradient(135deg, rgb(42, 42, 141) 0%, #2e3866 100%); 
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); 
+    position: relative;
+    overflow: hidden; 
+    z-index: 10;
+}
+
+header::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; 
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.05); 
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0; 
+    animation: wave-motion 15s linear infinite; 
+    z-index: 1; 
+}
+
+header h1, header p { position: relative; z-index: 2; }
+
+header h1 {
+    margin-bottom: 10px;
+    font-size: 2.8em;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* ---------------------------------------------------- */
+/* Hero Banner (Animação de Pulso) */
+/* ---------------------------------------------------- */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.01); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+.hero-banner {
+    background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%); 
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    margin: 30px auto; 
+    max-width: 95%;
+    border-radius: 15px; 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    animation: pulse 4s infinite ease-in-out; 
+}
+
+.hero-banner p {
+    font-size: 1.5em;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+main {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.secao-padrao h2 {
+    color: #1e3c72; 
+    border-bottom: 3px solid #b3cde0; 
+    padding-bottom: 15px;
+    margin-bottom: 25px; 
+    font-size: 2.2em;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+/* Bloco de Citação (Callout) */
+blockquote {
+    background-color: #e6f7ff; 
+    border-left: 6px solid #007bff; 
+    padding: 25px 30px; 
+    margin: 35px 0; 
+    font-style: normal; 
+    color: #0d3c5f; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    font-size: 1.05em; 
+}
+
+/* ---------------------------------------------------- */
+/* ESTILO DOS CARTÕES (Detalhes e Ícones) */
+/* ---------------------------------------------------- */
+.cartoes-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px; 
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.cartao {
+    background-color: rgba(255, 255, 255, 0.95); 
+    border: none;
+    border-radius: 15px; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 20px 25px; 
+    width: 300px; 
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); 
+    position: relative; 
+    overflow: hidden;
+    min-width: 280px;
+}
+
+.cartao:hover {
+    transform: translateY(-8px) scale(1.03); 
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+    border-top: 1px solid #0f4c75; /* Adiciona borda sutil no hover */
+}
+
+/* Ícone dentro do Cartão (Aumentado) */
+.wave-icon {
+    width: 65px; 
+    height: 125px;
+    display: block; 
+    margin: 0 auto 15px auto; 
+    opacity: 0.95; 
+    transition: transform 0.3s ease;
+}
+
+.cartao:hover .wave-icon {
+    transform: scale(1.1);
+}
+
+.cartao h3 {
+    text-align: center;
+    margin-top: 5px;
+    color: #0f4c75;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2em; 
+}
+
+/* Detalhes (Toggle) */
+.detalhes {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px dashed #b3cde0;
+    max-height: 0; 
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.6s ease-out, opacity 0.4s ease-out, padding 0.6s ease-out;
+    padding-bottom: 0; 
+}
+
+.detalhes.ativo {
+    max-height: 500px; 
+    opacity: 1;
+    padding-bottom: 10px; 
+}
+
+/* ---------------------------------------------------- */
+/* Cores de Destaque das Bordas Laterais */
+/* ---------------------------------------------------- */
+.radio { border-left: 8px solid #4a90e2; } 
+.microondas { border-left: 8px solid #f5a623; } 
+.infravermelho { border-left: 8px solid #d0021b; } 
+
+.uv { border-left: 8px solid #9013fe; }
+.raiosx { border-left: 8px solid #bd10e0; }
+.gamma { border-left: 8px solid #882c99; }
+
+/* BORDA ARCO-ÍRIS (Luz Visível) */
+.visivel { 
+    border-left: none; 
+    position: relative; 
+    overflow: hidden; 
+    z-index: 1; 
+    padding-left: 33px; /* Compensa a borda de 8px */
+}
+
+.visivel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px; 
+    height: 100%;
+    
+    /* Gradiente de arco-íris INVERTIDO (Violeta -> Vermelho) */
+    background: linear-gradient(to bottom, 
+                #8a2be2,  /* Violeta (Topo) */
+                #4b0082,  /* Índigo */
+                #0000ff,  /* Azul */
+                #00ff00,  /* Verde */
+                #ffff00,  /* Amarelo */
+                #ff7f00,  /* Laranja */
+                #ff0000   /* Vermelho (Base) */
+              );
+    border-radius: 15px 0 0 15px;
+    z-index: 0;
+}
+.comparacao-medica {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px; /* Espaço entre as duas caixas */
+    margin-top: 30px;
+    margin-bottom: 50px;
+    padding: 0 10px; /* Padding suave nas laterais */
+}
+
+.tecnica {
+    flex: 1; /* Garante que as caixas tenham tamanhos iguais */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08); /* Sombra suave */
+    transition: transform 0.3s ease;
+    border: 1px solid #e0e6ed;
+}
+
+.tecnica:hover {
+    transform: translateY(-5px); /* Efeito sutil no hover */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.tecnica h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid; /* Borda sob o título */
+}
+
+/* Estilos Específicos para RM (Ressonância Magnética - Não-ionizante) */
+.tecnica.rm {
+    background-color: #f7faff; /* Fundo azul muito claro */
+    border-left: 8px solid #4a90e2; /* Borda azul (cor de onda de rádio) */
+}
+
+.tecnica.rm h3 {
+    color: #4a90e2;
+    border-bottom-color: #b3cde0;
+}
+
+/* Estilos Específicos para TC (Tomografia Computadorizada - Ionizante) */
+.tecnica.tc {
+    background-color: #fff9f9; /* Fundo vermelho muito claro */
+    border-left: 8px solid #d0021b; /* Borda vermelha (cor de infravermelho/raios X) */
+}
+
+.tecnica.tc h3 {
+    color: #d0021b;
+    border-bottom-color: #f0c9c9;
+}
+
+/* Responsividade: Empilhar em telas menores */
+@media (max-width: 800px) {
+    .comparacao-medica {
+        flex-direction: column; /* Coloca as caixas uma em cima da outra */
+    }
+}
+
+/* ---------------------------------------------------- */
+/* Outras Seções e Responsividade */
+/* ---------------------------------------------------- */
+
+/* No seu style.css, substitua ou atualize este bloco: */
+
+.espectro-imagem {
+    text-align: center;
+    margin: 40px auto; /* Mantém o espaçamento vertical acima e abaixo */
+    padding: 30px; 
+    border-radius: 16px; 
+    background-color: #ffffff; /* Fundo branco para destacar do fundo cinza claro */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1); /* Sombra suave para profundidade */
+    border: 1px solid #e0e6ed; 
+    max-width: 900px; /* Limita o tamanho máximo, garantindo que não fique gigante em telas grandes */
+    position: relative;
+    overflow: hidden; 
+}
+
+.imagem-espectro {
+    max-width: 100%; /* Garante que a imagem se ajuste à largura máxima do seu contêiner (.espectro-imagem) */
+    height: auto; /* Mantém a proporção da imagem */
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px; 
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.05));
+    /* NOVO: Aumente este valor se a imagem for muito estreita e você quer forçar mais largura,
+       mas *só* se a imagem original for de alta qualidade para evitar pixelização. */
+    /* width: 95%; */ /* Remova o comentário se precisar forçar mais largura */
+}
+
+/* NOVO: Ajuste para remover o padding em telas pequenas */
+@media (max-width: 768px) {
+    .espectro-imagem {
+        padding: 15px; /* Reduz o padding interno em telas menores */
+        margin: 30px 0; /* Remove margens laterais para usar mais espaço */
+        max-width: 100%;
+        border-radius: 0; /* Opção: remover bordas arredondadas em mobile para usar toda a largura */
+        box-shadow: none; /* Opção: remover sombra em mobile para um visual mais clean */
+    }
+}
+
+/* ---------------------------------------------------- */
+/* NOVO RODAPÉ (FOOTER) */
+/* ---------------------------------------------------- */
+footer {
+    /* Mesmo gradiente do topo, mas mais escuro */
+    background: linear-gradient(135deg, rgb(42, 42, 141) 0%, #2e3866 100%); 
+    color: #b3cde0; /* Azul claro para o texto */
+    padding: 30px 20px; /* Reduz o padding para ser mais compacto */
+    margin-top: 50px;
+    text-align: center; /* Centraliza todo o conteúdo */
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3); 
+}
+
+.footer-container-simples {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-container-simples p {
+    margin: 5px 0; /* Espaçamento entre as linhas */
+    font-size: 0.9em;
+    font-family: 'Roboto', sans-serif;
+}
+
+.footer-container-simples p:last-child {
+    color: rgba(255, 255, 255, 0.7); /* Deixa o copyright mais sutil */
+    font-size: 0.8em;
+    margin-top: 10px;
+}
+
+/* Responsividade do Rodapé */
+@media (max-width: 600px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-contato p:last-child {
+        text-align: center;
+    }
+}
